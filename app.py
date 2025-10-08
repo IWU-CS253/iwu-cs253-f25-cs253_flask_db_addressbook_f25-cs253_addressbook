@@ -102,7 +102,7 @@ def show_entries():
 def add_entry():
     db = get_db()
     db.execute('insert into entries (name, email, address, phone_number) values (?, ?, ?, ?)',
-               [request.form['name'], request.form['email'], request.form['address'],request.form['phone']])
+               (request.form.get('name'), request.form.get('email'), request.form.get('address'), request.form.get('phone_number')))
     db.commit()
     flash('New entry was successfully posted')
     return redirect(url_for('show_entries'))
