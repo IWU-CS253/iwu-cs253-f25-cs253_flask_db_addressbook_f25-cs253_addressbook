@@ -1,6 +1,7 @@
 venv/
 __pycache__/
 flaskr.db
+.idea/
 
 
 # Created by https://www.gitignore.io/api/pycharm
