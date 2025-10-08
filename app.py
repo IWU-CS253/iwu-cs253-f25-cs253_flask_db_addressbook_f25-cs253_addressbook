@@ -105,6 +105,14 @@ def add_entry():
     flash('New entry was successfully posted')
     return redirect(url_for('show_entries'))
 
+@app.route('/delete_entry/<entry_id>', methods=['POST'])
+def delete_entry(entry_id):
+    db = get_db()
+    db.execute('delete from entries where id=?',(entry_id))
+    db.commit()
+
+    flash('New entry was successfully posted')
+    return redirect(url_for('show_entries'))
 # @app.route('/select_category', methods=['POST'])
 # def select_category():
 #     category_selected = request.form.get('category_selected', None)

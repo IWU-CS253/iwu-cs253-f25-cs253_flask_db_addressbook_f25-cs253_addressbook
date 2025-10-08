@@ -21,7 +21,13 @@
                         <td>{{ entry.email }}</td>
                         <td>{{ entry.phone_number }}</td>
                         <td>{{ entry.address }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('delete_entry', entry_id = entry.id) }}" >
+                                <button type="submit">X - Delete</button>
+                            </form>
+                        </td>
                     </tr>
+
                 {% endfor %}
                 </tbody>
             </table>
