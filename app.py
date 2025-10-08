@@ -55,7 +55,6 @@ def get_db():
     """
     if not hasattr(g, 'sqlite_db'):
         g.sqlite_db = connect_db()
-        init_db()
     return g.sqlite_db
 
 
@@ -95,6 +94,8 @@ def show_entries():
         # If no sort is specified or it's not allowed, show all entries without sorting
         entries = db.execute('SELECT name, email, phone_number, address FROM entries').fetchall()
 
+    print("entries: ", entries)
+
     return render_template('show_entries.html', entries=entries)
 
 @app.route('/add', methods=['POST'])
@@ -106,8 +107,10 @@ def add_entry():
     flash('New entry was successfully posted')
     return redirect(url_for('show_entries'))
 
-# @app.route('/select_category', methods=['POST'])
-# def select_category():
-#     category_selected = request.form.get('category_selected', None)
-#     # Redirect to the show_entries route with the selected category as a query parameter
-#     return redirect(url_for('show_entries', category=category_selected))
+@app.route('/select_category', methods=['POST'])
+def select_category():
+    category_selected = request.form.get('category_selected', None)
+    # entries = db.execute(f'SELECT name, email, phone_number, address FROM entries ORDER BY {category_selected}')
+    # Redirect to the show_entries route with the selected category as a query parameter
+
+    return redirect(url_for('show_entries', category=category_selected))
