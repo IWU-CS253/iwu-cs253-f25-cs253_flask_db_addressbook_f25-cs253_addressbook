@@ -39,3 +39,5 @@ flaskr.db
 .idea/**/markdown-navigator/
 
 # PyCharm
+.idea/modules.xml
+.idea/dataSources.xml
