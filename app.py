@@ -67,18 +67,19 @@ def close_db(error):
 
 @app.route('/')
 def show_entries():
-    sort_selected = request.args.get('sort_elected', None)
+    sort_selected = request.args.get('sort_selected', None)
     db = get_db()
 
     if sort_selected:
         # Filter entries by the selected categories
-        query = f'SELECT name, email, phone_number, address FROM entries SORT BY {sort_selected}'
-        entries = db.execute(query, category_select_list).fetchall()
+        query = f'SELECT name, email, phone_number, address FROM entries ORDER BY {sort_selected}'
+        entries = db.execute(query).fetchall()
     else:
         # If no category is specified, show all entries
         entries = db.execute('SELECT name, email, phone_number, address FROM entries').fetchall()
 
     return render_template('show_entries.html', entries=entries)
+
 def show_entries():
     sort_selected = request.args.get('sort_selected', None)
     db = get_db()
