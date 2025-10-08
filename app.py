@@ -12,7 +12,7 @@
 
 import os
 from sqlite3 import dbapi2 as sqlite3
-from flask import Flask, request, g, redirect, url_for, render_template
+from flask import Flask, request, g, redirect, url_for, render_template, flash
 
 
 # create our little application :)
@@ -100,7 +100,7 @@ def show_entries():
 @app.route('/add', methods=['POST'])
 def add_entry():
     db = get_db()
-    db.execute('insert into entries (name, email, address, phone_number) values (?, ?, ?, ?)',
+    db.execute('insert into entries (name, email, address, phone_number) values (?,?,?,?)',
                [request.form['name'], request.form['email'], request.form['address'],request.form['phone']])
     db.commit()
     flash('New entry was successfully posted')
