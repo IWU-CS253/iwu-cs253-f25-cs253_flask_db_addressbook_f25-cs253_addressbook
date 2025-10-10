@@ -110,3 +110,11 @@ def add_entry():
 #     category_selected = request.form.get('category_selected', None)
 #     # Redirect to the show_entries route with the selected category as a query parameter
 #     return redirect(url_for('show_entries', category=category_selected))
+@app.route('/delete', methods=["POST"])
+def delete_entry():
+    db = get_db()
+    db.execute('DELETE FROM entries Where id = ?', [request.form['id']])
+
+    db.commit()
+    flash('Entry was deleted successfully')
+    return redirect(url_for('show_entries'))
