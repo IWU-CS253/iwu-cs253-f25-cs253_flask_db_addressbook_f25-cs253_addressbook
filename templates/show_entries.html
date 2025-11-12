@@ -1,7 +1,7 @@
+
 {% extends "layout.html" %}
 {% block body %}
     <div class="container">
-
         <div class="left-column">
             <h2>Entries</h2>
             {% if entries %}
@@ -21,6 +21,12 @@
                         <td>{{ entry.email }}</td>
                         <td>{{ entry.phone_number }}</td>
                         <td>{{ entry.address }}</td>
+                        <td>
+                        <form action="{{ url_for('delete_entry')}}" method="post">
+                                <input type="hidden" value="{{ entry.id }}" name="id">
+                                <button type="submit">Delete</button>
+                        </form>
+                        </td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -71,5 +77,6 @@
             </div>
             <button type="submit">Sort</button>
         </form>
+    </div>
     </div>
 {% endblock %}
