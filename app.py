@@ -66,19 +66,6 @@ def close_db(error):
 
 
 @app.route('/')
-# def show_entries():
-#     sort_selected = request.args.get('sort_elected', None)
-#     db = get_db()
-#
-#     if sort_selected:
-#         # Filter entries by the selected categories
-#         query = f'SELECT name, email, phone_number, address FROM entries SORT BY {sort_selected}'
-#         entries = db.execute(query, category_select_list).fetchall()
-#     else:
-#         # If no category is specified, show all entries
-#         entries = db.execute('SELECT name, email, phone_number, address FROM entries').fetchall()
-#
-#     return render_template('show_entries.html', entries=entries)
 def show_entries():
     sort_selected = request.args.get('sort_selected', None)
     db = get_db()
@@ -91,22 +78,35 @@ def show_entries():
         query = f'SELECT name, email, phone_number, address FROM entries ORDER BY {sort_selected}'
         entries = db.execute(query).fetchall()
     else:
-        # If no sort is specified or it's not allowed, show all entries without sorting
+        # If no sort is specified, or it's not allowed, show all entries without sorting
         entries = db.execute('SELECT name, email, phone_number, address FROM entries').fetchall()
+
+    print("entries: ", entries)
 
     return render_template('show_entries.html', entries=entries)
 
 @app.route('/add', methods=['POST'])
 def add_entry():
     db = get_db()
+
+    #db.execute('insert into entries (name, email, address, phone_number) values (?,?,?,?)',
+               #[request.form['name'], request.form['email'], request.form['address'],request.form['phone']])
+
+    # check to make sure no fields are left blank
+
+
+
     db.execute('insert into entries (name, email, address, phone_number) values (?, ?, ?, ?)',
-               [request.form['name'], request.form['email'], request.form['address'],request.form['phone']])
+               (request.form.get('name'), request.form.get('email'), request.form.get('address'), request.form.get('phone_number')))
+
     db.commit()
     flash('New entry was successfully posted')
     return redirect(url_for('show_entries'))
 
-# @app.route('/select_category', methods=['POST'])
-# def select_category():
-#     category_selected = request.form.get('category_selected', None)
-#     # Redirect to the show_entries route with the selected category as a query parameter
-#     return redirect(url_for('show_entries', category=category_selected))
+@app.route('/select_category', methods=['POST'])
+def select_category():
+    category_selected = request.form.get('category_selected', None)
+    # entries = db.execute(f'SELECT name, email, phone_number, address FROM entries ORDER BY {category_selected}')
+    # Redirect to the show_entries route with the selected category as a query parameter
+
+    return redirect(url_for('show_entries', category=category_selected))
